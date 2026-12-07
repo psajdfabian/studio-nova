@@ -1001,7 +1001,7 @@ document.getElementById('revs-cnt').textContent=n+(n%100===1?' ocena':n%100===2?
 OCENE.forEach((o,i)=>{const d=document.createElement('div');d.className='rev'+(i?'':' on');const st=document.createElement('div');st.className='st';st.textContent=star(o.zvezdice);let q;if(o.besedilo){q=document.createElement('q');q.textContent=o.besedilo}else{q=document.createElement('p');q.className='attrs';q.textContent=o.lastnosti||'Ocena brez besedila'}const c=document.createElement('cite');c.textContent='— '+o.ime;d.append(st,q,c);stg.append(d);
 const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ocena '+(i+1));if(!i)b.className='on';b.onclick=()=>{go(i);reset()};dots.append(b)});
 box.hidden=false;dots.hidden=OCENE.length<2;const fit=()=>{stg.style.height=Math.max(...[...stg.children].map(c=>c.offsetHeight))+"px"};fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);let cur=0,t;const go=i=>{stg.children[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;stg.children[cur].classList.add('on');dots.children[cur].classList.add('on')};
-const reset=()=>{clearInterval(t);if(OCENE.length>1)t=setInterval(()=>go((cur+1)%OCENE.length),6000)};
+const reset=()=>{clearInterval(t);if(OCENE.length>1)t=setInterval(()=>go((cur+1)%OCENE.length),3000)};
 stg.addEventListener('mouseenter',()=>clearInterval(t));stg.addEventListener('mouseleave',reset);
 let x0=null;stg.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});stg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go((cur+(dx<0?1:OCENE.length-1))%OCENE.length);reset()}x0=null});
 reset()})();
