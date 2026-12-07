@@ -400,6 +400,7 @@ section{position:relative}
 .rev.on{opacity:1;transform:none;pointer-events:auto}
 .rev .st{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
 .rev q{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.45;color:var(--ink);quotes:"»" "«"}
+.rev .attrs{font-size:.95rem;color:var(--ink-2);margin:0}
 .rev cite{margin-top:12px;font-style:normal;font-size:.85rem;color:var(--mute);letter-spacing:.05em}
 .revs-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .revs-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,width .3s}
@@ -987,16 +988,19 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // OCENE Z GOOGLA – samo resnične ocene, prepisane z Google Zemljevidov
+// Povzetek, kot ga kaže Google (posodobi ob novih ocenah)
+const GOOGLE={povprecje:5.0, stevilo:2};
 const OCENE=[
-  // {ime:"Ime P.", zvezdice:5, besedilo:"Besedilo ocene ..."},
+  // {ime:"Ime P.", zvezdice:5, besedilo:"Besedilo ocene ...", lastnosti:""},
+  {ime:"Samanta N.", zvezdice:5, besedilo:"", lastnosti:"Ambient: sodobno · Vzdrževanje: novo · Trajanje storitve: 0–30 min"},
 ];
 (()=>{if(!OCENE.length)return;const box=document.getElementById('revs'),stg=document.getElementById('revs-stage'),dots=document.getElementById('revs-dots');
-const star=n=>'★'.repeat(n)+'☆'.repeat(5-n),avg=OCENE.reduce((a,o)=>a+o.zvezdice,0)/OCENE.length;
+const star=n=>'★'.repeat(n)+'☆'.repeat(5-n),avg=GOOGLE.povprecje,n=GOOGLE.stevilo;
 document.getElementById('revs-avg').textContent=avg.toFixed(1).replace('.',',');document.getElementById('revs-st').textContent=star(Math.round(avg));
-document.getElementById('revs-cnt').textContent=OCENE.length+(OCENE.length===1?' ocena':OCENE.length===2?' oceni':OCENE.length<5?' ocene':' ocen')+' na Googlu';
-OCENE.forEach((o,i)=>{const d=document.createElement('div');d.className='rev'+(i?'':' on');const st=document.createElement('div');st.className='st';st.textContent=star(o.zvezdice);const q=document.createElement('q');q.textContent=o.besedilo;const c=document.createElement('cite');c.textContent='— '+o.ime;d.append(st,q,c);stg.append(d);
+document.getElementById('revs-cnt').textContent=n+(n%100===1?' ocena':n%100===2?' oceni':n%100===3||n%100===4?' ocene':' ocen')+' na Googlu';
+OCENE.forEach((o,i)=>{const d=document.createElement('div');d.className='rev'+(i?'':' on');const st=document.createElement('div');st.className='st';st.textContent=star(o.zvezdice);let q;if(o.besedilo){q=document.createElement('q');q.textContent=o.besedilo}else{q=document.createElement('p');q.className='attrs';q.textContent=o.lastnosti||'Ocena brez besedila'}const c=document.createElement('cite');c.textContent='— '+o.ime;d.append(st,q,c);stg.append(d);
 const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Ocena '+(i+1));if(!i)b.className='on';b.onclick=()=>{go(i);reset()};dots.append(b)});
-box.hidden=false;const fit=()=>{stg.style.height=Math.max(...[...stg.children].map(c=>c.offsetHeight))+"px"};fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);let cur=0,t;const go=i=>{stg.children[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;stg.children[cur].classList.add('on');dots.children[cur].classList.add('on')};
+box.hidden=false;dots.hidden=OCENE.length<2;const fit=()=>{stg.style.height=Math.max(...[...stg.children].map(c=>c.offsetHeight))+"px"};fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);let cur=0,t;const go=i=>{stg.children[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;stg.children[cur].classList.add('on');dots.children[cur].classList.add('on')};
 const reset=()=>{clearInterval(t);if(OCENE.length>1)t=setInterval(()=>go((cur+1)%OCENE.length),6000)};
 stg.addEventListener('mouseenter',()=>clearInterval(t));stg.addEventListener('mouseleave',reset);
 let x0=null;stg.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});stg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go((cur+(dx<0?1:OCENE.length-1))%OCENE.length);reset()}x0=null});
