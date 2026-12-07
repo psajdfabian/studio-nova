@@ -209,6 +209,15 @@ footer .soc{display:flex;gap:10px}
 footer .soc a{width:40px;height:40px;border-radius:50%;border:1px solid #333;display:grid;place-items:center}
 footer .soc a:hover{border-color:var(--cream)}
 footer .soc svg{width:17px;height:17px;fill:currentColor}
+footer .share{width:100%;padding:22px 0 4px;border-top:1px solid #222;display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+footer .share>span{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--cream)}
+footer .share-btns{display:flex;gap:8px;flex-wrap:wrap}
+footer .share-btns a,footer .share-btns button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;border:1px solid #333;background:none;color:rgba(245,242,237,.75);font:inherit;font-size:.82rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+footer .share-btns a:hover,footer .share-btns button:hover{border-color:var(--gold);color:var(--cream)}
+footer .share-btns svg{width:16px;height:16px;fill:currentColor;flex:0 0 16px}
+footer .share-btns .main{background:var(--cream);color:#111;border-color:var(--cream)}
+footer .share-btns .main:hover{background:var(--gold);border-color:var(--gold);color:#111}
+footer .share-msg{width:100%;min-height:1.2em;font-size:.8rem;color:var(--gold);margin-top:-4px}
 footer .legal{width:100%;padding-top:24px;border-top:1px solid #222;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 .callfab{display:none;position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--gold);color:#111;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
@@ -949,6 +958,18 @@ body.menu-open .mbar{display:none!important}
       <a href="https://www.instagram.com/studio_nova_s.p/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg></a>
       <a href="https://maps.app.goo.gl/6YKqeFaZ1UbcLPdT8" target="_blank" rel="noopener" aria-label="Google Zemljevidi"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg></a>
     </div>
+    <div class="share" id="deli">
+      <span>Vam je stran všeč? Delite jo s prijatelji.</span>
+      <div class="share-btns">
+        <button type="button" class="main" data-share="native" hidden><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>Deli</button>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Flepotnistudionova.si%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>Facebook</a>
+        <button type="button" data-share="ig"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</button>
+        <a href="https://wa.me/?text=Lepotni%20studio%20Nova%20%E2%80%93%20frizerski%20salon%20na%20Ptuju%20https%3A%2F%2Flepotnistudionova.si%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 01-1.8-1.8l.8-1-1-2z"/></svg>WhatsApp</a>
+        <a href="viber://forward?text=Lepotni%20studio%20Nova%20%E2%80%93%20frizerski%20salon%20na%20Ptuju%20https%3A%2F%2Flepotnistudionova.si%2F"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M6 3h12a3 3 0 013 3v8a3 3 0 01-3 3h-6l-4 4v-4H6a3 3 0 01-3-3V6a3 3 0 013-3z"/><path d="M12 7a3 3 0 013 3M12 5a5 5 0 015 5"/></svg>Viber</a>
+        <button type="button" data-share="copy"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Kopiraj povezavo</button>
+      </div>
+      <div class="share-msg" id="share-msg" aria-live="polite"></div>
+    </div>
     <div class="legal">
       <span>© <span id="y">2026</span> Frizerski studio Nova, Sandra Pšajd s.p.</span>
       <span>Vse pravice pridržane.</span>
@@ -986,6 +1007,18 @@ const sc=()=>header.classList.toggle('solid',scrollY>40);sc();addEventListener('
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// DELI STRAN – vedno deli pravo domeno
+(()=>{const U='https://lepotnistudionova.si/',T='Lepotni studio Nova – frizerski salon na Ptuju',msg=document.getElementById('share-msg'),nat=document.querySelector('[data-share="native"]');
+const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.textContent='',5000)};
+const copy=async()=>{try{await navigator.clipboard.writeText(U);return true}catch(e){const i=document.createElement('input');i.value=U;document.body.append(i);i.select();const ok=document.execCommand('copy');i.remove();return ok}};
+const native=()=>navigator.share({title:T,text:T,url:U}).catch(()=>{});
+if(navigator.share)nat.hidden=false;
+nat.addEventListener('click',native);
+document.querySelector('[data-share="copy"]').addEventListener('click',async()=>{say(await copy()?'Povezava je kopirana – prilepite jo, kamor želite.':U)});
+document.querySelector('[data-share="ig"]').addEventListener('click',async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){native();return}
+say(await copy()?'Povezava je kopirana. V Instagramu jo prilepite v zgodbo (nalepka »Povezava«) ali v sporočilo.':'Kopirajte povezavo: '+U)});
+})();
 
 // OCENE Z GOOGLA – samo resnične ocene, prepisane z Google Zemljevidov
 // Povzetek, kot ga kaže Google (posodobi ob novih ocenah)
