@@ -2,13 +2,21 @@
 <html lang="sl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100F0E">
+<meta name="color-scheme" content="dark">
 <title>Lepotni studio Nova | Frizer Ptuj – Sandra Pšajd</title>
 <meta name="claude:search" content="Temna, elegantna predstavitvena stran frizerskega salona z galerijo frizur, paleto barv las, kvizom za izbiro odtenka in obrazcem za naročilo prek SMS. Vsebuje delovni čas, ekipo, nasvete za nego las, darilne bone in pogosta vprašanja. Spletna stran frizerja, salon website.">
 <meta name="description" content="Lepotni studio Nova (Frizerski studio Nova, Sandra Pšajd s.p.) – frizerski salon na Ormoški cesti 16 na Ptuju. Naročila na 031 231 626.">
 <meta property="og:title" content="Lepotni studio Nova – frizer Ptuj">
 <meta property="og:description" content="Frizerski salon na Ormoški cesti 16 na Ptuju. Naročila na 031 231 626.">
-<meta property="og:image" content="https://lepotnistudionova.si/img/vizitka.jpg">
+<meta property="og:image" content="https://lepotnistudionova.si/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotip Lepotni studio Nova – Sandra Pšajd, Ptuj">
+<meta property="og:site_name" content="Lepotni studio Nova">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lepotnistudionova.si/img/og.jpg">
 <meta property="og:url" content="https://lepotnistudionova.si/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://lepotnistudionova.si/">
@@ -22,7 +30,8 @@
   "@context":"https://schema.org",
   "@type":"HairSalon",
   "name":"Lepotni studio Nova – Frizerski studio Nova, Sandra Pšajd s.p.",
-  "image":"https://lepotnistudionova.si/img/vizitka.jpg",
+  "image":"https://lepotnistudionova.si/img/og.jpg",
+  "logo":"https://lepotnistudionova.si/img/og.jpg",
   "url":"https://lepotnistudionova.si/",
   "telephone":"+38631231626",
   "address":{"@type":"PostalAddress","streetAddress":"Ormoška cesta 16","postalCode":"2250","addressLocality":"Ptuj","addressCountry":"SI"},
@@ -460,8 +469,7 @@ section{position:relative}
   .mbar a{-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
   .mbar a.main{color:var(--gold)}
   .mbar a:active{background:rgba(242,237,230,.1);color:var(--ink)}
-  body{padding-bottom:84px}
-  footer{padding-bottom:110px}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 }
 
 @media (max-width:600px){
@@ -567,6 +575,24 @@ section{position:relative}
   header .mark small{font-size:.8rem;margin-left:14%}
 }
 body.menu-open .mbar{display:none!important}
+/* telefon – dodatne izboljšave */
+a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%}
+@media (max-width:600px){
+  .member figure{aspect-ratio:4/5;max-height:460px}
+  .member img{object-position:50% 20%}
+  .member .ai{top:22px}
+  .member .role{left:20px;bottom:20px}
+  .gal button::after{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}
+  .gal button span{opacity:1;transform:none}
+  footer .share{gap:12px}
+  footer .share-btns{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  footer .share-btns>*{justify-content:center;height:44px}
+  footer .share-btns .main{grid-column:1/-1}
+  footer .legal{flex-direction:column;gap:4px}
+  .revs-stage{min-height:100px}
+}
 .prep{grid-template-columns:repeat(3,1fr)}
 @media (max-width:600px){.prep{grid-template-columns:1fr}}
 </style>
@@ -658,14 +684,14 @@ body.menu-open .mbar{display:none!important}
       <p class="lead">Kratko ali dolgo, klasično ali drzno – nekaj idej, ki jih lahko skupaj prilagodimo prav vam. Kliknite na sliko za povečavo.</p>
     </div>
     <div class="gal reveal" id="gal">
-      <button><img src="img/g-prameni.jpg" alt="Prameni in balayage (ilustrativna slika)" loading="lazy"><span>Prameni &amp; balayage</span></button>
-      <button class="ill"><img src="img/g-bob.svg" alt="Paž (ilustracija)" loading="lazy"><span>Paž</span></button>
-      <button><img src="img/g-valovi.jpg" alt="Holivudski valovi (ilustrativna slika)" loading="lazy"><span>Holivudski valovi</span></button>
-      <button class="ill"><img src="img/g-svecana.svg" alt="Svečana pričeska (ilustracija)" loading="lazy"><span>Svečana pričeska</span></button>
-      <button><img src="img/g-moska.jpg" alt="Moška frizura (ilustrativna slika)" loading="lazy"><span>Moška frizura</span></button>
-      <button class="ill"><img src="img/g-kodri.svg" alt="Kodri (ilustracija)" loading="lazy"><span>Kodri</span></button>
-      <button class="ill"><img src="img/g-pixie.svg" alt="Pixie (ilustracija)" loading="lazy"><span>Pixie</span></button>
-      <button class="ill"><img src="img/g-pletenica.svg" alt="Kita (ilustracija)" loading="lazy"><span>Kita</span></button>
+      <button><img decoding="async" src="img/g-prameni.jpg" alt="Prameni in balayage (ilustrativna slika)" loading="lazy"><span>Prameni &amp; balayage</span></button>
+      <button class="ill"><img decoding="async" src="img/g-bob.svg" alt="Paž (ilustracija)" loading="lazy"><span>Paž</span></button>
+      <button><img decoding="async" src="img/g-valovi.jpg" alt="Holivudski valovi (ilustrativna slika)" loading="lazy"><span>Holivudski valovi</span></button>
+      <button class="ill"><img decoding="async" src="img/g-svecana.svg" alt="Svečana pričeska (ilustracija)" loading="lazy"><span>Svečana pričeska</span></button>
+      <button><img decoding="async" src="img/g-moska.jpg" alt="Moška frizura (ilustrativna slika)" loading="lazy"><span>Moška frizura</span></button>
+      <button class="ill"><img decoding="async" src="img/g-kodri.svg" alt="Kodri (ilustracija)" loading="lazy"><span>Kodri</span></button>
+      <button class="ill"><img decoding="async" src="img/g-pixie.svg" alt="Pixie (ilustracija)" loading="lazy"><span>Pixie</span></button>
+      <button class="ill"><img decoding="async" src="img/g-pletenica.svg" alt="Kita (ilustracija)" loading="lazy"><span>Kita</span></button>
     </div>
     <p class="note reveal">Ilustrativne slike in ilustracije frizur. Fotografije del iz studia kmalu – medtem nas spremljajte na <a href="https://www.facebook.com/FrizerskiStudioSstilPtuj" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid">Facebooku</a> in <a href="https://www.instagram.com/studio_nova_s.p/" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid">Instagramu</a>.</p>
   </div>
@@ -743,13 +769,13 @@ body.menu-open .mbar{display:none!important}
     </div>
     <div class="team-grid">
       <article class="member reveal">
-        <figure><img src="img/sandra.jpg" alt="Frizerka pri striženju las (ilustrativna AI slika)" loading="lazy"><span class="ai">Ilustrativna slika</span>
+        <figure><img decoding="async" src="img/sandra.jpg" alt="Frizerka pri striženju las (ilustrativna AI slika)" loading="lazy"><span class="ai">Ilustrativna slika</span>
           <figcaption class="role"><span>Mama · lastnica</span><h3>Sandra Pšajd</h3></figcaption></figure>
         <p>Sandra vodi lepotni studio Nova. Vsako stranko sprejme s pogovorom in nasvetom, saj verjame, da se dobra frizura začne s poslušanjem. Svoje znanje danes z veseljem predaja hčerki Zoji.</p>
         <ul><li>Striženje</li><li>Barvanje</li><li>Prameni</li><li>Svečane pričeske</li></ul>
       </article>
       <article class="member reveal">
-        <figure><img src="img/zoja.jpg" alt="Vajenka pri delu z lasmi (ilustrativna AI slika)" loading="lazy"><span class="ai">Ilustrativna slika</span>
+        <figure><img decoding="async" src="img/zoja.jpg" alt="Vajenka pri delu z lasmi (ilustrativna AI slika)" loading="lazy"><span class="ai">Ilustrativna slika</span>
           <figcaption class="role"><span>Hči · vajenka</span><h3>Zoja Pšajd</h3></figcaption></figure>
         <p>Sandrina hči Zoja se šola za frizerko na Srednji šoli za oblikovanje Maribor, praktično znanje pa nabira v studiu ob mami. Mlada, natančna in polna novih idej.</p>
         <ul><li>Pranje in nega</li><li>Fen frizure</li><li>Asistenca</li></ul>
@@ -977,7 +1003,7 @@ body.menu-open .mbar{display:none!important}
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerija"><img alt=""><p></p><button class="x" aria-label="Zapri">×</button><button class="pv" aria-label="Prejšnja">‹</button><button class="nx" aria-label="Naslednja">›</button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerija"><img decoding="async" alt=""><p></p><button class="x" aria-label="Zapri">×</button><button class="pv" aria-label="Prejšnja">‹</button><button class="nx" aria-label="Naslednja">›</button></div>
 
 <div class="mbar" role="navigation" aria-label="Hitri kontakt">
   <a href="tel:+38631231626"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Pokliči</a>
@@ -1014,9 +1040,14 @@ const say=t=>{msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>msg.tex
 const copy=async()=>{try{await navigator.clipboard.writeText(U);return true}catch(e){const i=document.createElement('input');i.value=U;document.body.append(i);i.select();const ok=document.execCommand('copy');i.remove();return ok}};
 const native=()=>navigator.share({title:T,text:T,url:U}).catch(()=>{});
 if(navigator.share)nat.hidden=false;
+let story=null;const loadStory=()=>{if(story)return;story='…';fetch('img/story.jpg').then(r=>r.blob()).then(b=>{story=new File([b],'lepotni-studio-nova.jpg',{type:'image/jpeg'})}).catch(()=>{story=null})};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){loadStory();o.disconnect()}},{rootMargin:'600px'}).observe(document.getElementById('deli'));
 nat.addEventListener('click',native);
 document.querySelector('[data-share="copy"]').addEventListener('click',async()=>{say(await copy()?'Povezava je kopirana – prilepite jo, kamor želite.':U)});
-document.querySelector('[data-share="ig"]').addEventListener('click',async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){native();return}
+document.querySelector('[data-share="ig"]').addEventListener('click',async()=>{
+if(story instanceof File&&navigator.canShare&&navigator.canShare({files:[story]})){try{navigator.clipboard.writeText(U).catch(()=>{})}catch(e){}
+say('Izberite Instagram → Zgodba. Povezava je že kopirana – v zgodbi dodajte nalepko »Povezava« in jo prilepite.');navigator.share({files:[story]}).catch(()=>{});return}
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){native();return}
 say(await copy()?'Povezava je kopirana. V Instagramu jo prilepite v zgodbo (nalepka »Povezava«) ali v sporočilo.':'Kopirajte povezavo: '+U)});
 })();
 
