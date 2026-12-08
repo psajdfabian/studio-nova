@@ -1097,8 +1097,8 @@ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lju
 const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),t=+p.hour+ +p.minute/60;
 document.querySelector(`#hours li[data-d="${day}"]`)?.classList.add('today');
 const st=document.getElementById('status'),txt=st.querySelector('span'),h=H[day];
-if(h&&t>=h[0]&&t<h[1]){st.classList.add('open');txt.textContent=`Danes delamo · približno do ${h[1]}.00`}
-else{let d=day;for(let i=0;i<8;i++){const x=H[d];if(x&&(i>0||t<x[0])){txt.textContent=`${i===0?'Danes':i===1?'Jutri':'V '+names[d]} delamo · približno od ${x[0]}.00`;break}d=(d+1)%7}}
+if(h&&t>=h[0]&&t<h[1]){st.classList.add('open');txt.textContent=`Zdaj odprto · do ${h[1]}.00`}
+else{let d=day;for(let i=0;i<8;i++){const x=H[d];if(x&&(i>0||t<x[0])){txt.textContent=`Zaprto · odpremo ${i===0?'danes':i===1?'jutri':'v '+names[d]} ob ${x[0]}.00`;break}d=(d+1)%7}}
 document.querySelectorAll('.shade').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.shade').forEach(x=>x.classList.toggle('on',x===s))}));
 // mobilni meni
 const nav=document.querySelector('header nav'),burger=document.querySelector('.burger');
