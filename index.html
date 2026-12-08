@@ -575,6 +575,12 @@ section{position:relative}
   header .mark small{font-size:.8rem;margin-left:14%}
 }
 body.menu-open .mbar{display:none!important}
+/* kazalec – škarje (samo z miško) */
+@media (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M7 2.6 L23 21 M2.6 7 L21 23' stroke='%230b0a09' stroke-width='4.2'/%3E%3Ccircle cx='25.2' cy='23.4' r='3.6' stroke='%230b0a09' stroke-width='4'/%3E%3Ccircle cx='23.4' cy='25.2' r='3.6' stroke='%230b0a09' stroke-width='4'/%3E%3Cpath d='M7 2.6 L23 21 M2.6 7 L21 23' stroke='%23F2EDE6' stroke-width='2'/%3E%3Ccircle cx='25.2' cy='23.4' r='3.6' stroke='%23F2EDE6' stroke-width='1.8'/%3E%3Ccircle cx='23.4' cy='25.2' r='3.6' stroke='%23F2EDE6' stroke-width='1.8'/%3E%3C/g%3E%3Ccircle cx='13.6' cy='13.6' r='1.7' fill='%23C9B28A' stroke='%230b0a09' stroke-width='.8'/%3E%3C/svg%3E") 3 3,auto}
+  a,button,summary,label,select,[role=button],.gal button,.lb,.shade,.opt{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M3.4 3 L23 21 M3 3.4 L21 23' stroke='%230b0a09' stroke-width='4.2'/%3E%3Ccircle cx='25.2' cy='23.4' r='3.6' stroke='%230b0a09' stroke-width='4'/%3E%3Ccircle cx='23.4' cy='25.2' r='3.6' stroke='%230b0a09' stroke-width='4'/%3E%3Cpath d='M3.4 3 L23 21 M3 3.4 L21 23' stroke='%23F2EDE6' stroke-width='2'/%3E%3Ccircle cx='25.2' cy='23.4' r='3.6' stroke='%23F2EDE6' stroke-width='1.8'/%3E%3Ccircle cx='23.4' cy='25.2' r='3.6' stroke='%23F2EDE6' stroke-width='1.8'/%3E%3C/g%3E%3Ccircle cx='13.6' cy='13.6' r='1.7' fill='%23C9B28A' stroke='%230b0a09' stroke-width='.8'/%3E%3C/svg%3E") 3 3,pointer!important}
+  input,textarea{cursor:text!important}
+}
 .offscreen,.offscreen *{animation-play-state:paused!important}
 /* telefon – dodatne izboljšave */
 a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
