@@ -167,6 +167,23 @@ nav .btn{padding:11px 22px;font-size:.82rem}
 .voucher .vscript{font-family:"Pinyon Script",cursive;font-size:clamp(2.6rem,5.4vw,4rem);line-height:.9;color:#1a1a1a}
 .voucher .vscript span{display:block;padding-left:38%}
 .voucher .vline i{display:block;border-top:1px solid #333;margin-bottom:8px}
+.voucher .vfor{font-family:"Pinyon Script",cursive;font-size:clamp(1.3rem,2.6vw,1.9rem);color:#1a1a1a;line-height:1.1;min-height:1.1em;padding-left:6%;transition:opacity .3s}
+.voucher .vval{display:block;font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(1.2rem,2.4vw,1.75rem);line-height:1.15;color:#1a1a1a;min-height:1.15em;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voucher .vline .vod{display:block;margin-top:4px;font-style:italic;color:#555;min-height:1.2em}
+.voucher .pop{animation:vpop .35s ease-out}
+@keyframes vpop{from{opacity:.2;transform:translateY(3px)}}
+/* bon po meri – obrazec */
+.vform{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;max-width:520px}
+.vform .full{grid-column:1/-1}
+.vform label{display:grid;gap:6px}
+.vform label span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.vform label em{text-transform:none;letter-spacing:0;font-family:var(--serif);font-size:1rem;color:rgba(245,242,237,.45)}
+.vform input{background:transparent;border:0;border-bottom:1px solid rgba(245,242,237,.25);color:var(--cream);font:400 1.05rem var(--sans);padding:8px 0;border-radius:0;transition:border-color .25s}
+.vform input::placeholder{color:rgba(245,242,237,.3)}
+.vform input:focus{outline:none;border-color:var(--gold)}
+.vform .actions{margin-top:10px}
+.vform .vnote{font-size:.9rem;color:var(--gold);line-height:1.5}
+@media (max-width:600px){.vform{grid-template-columns:1fr}}
 .voucher .vline small{font-family:var(--serif);font-style:italic;font-size:clamp(.72rem,1.2vw,.95rem);color:#333}
 
 /* visit */
@@ -932,10 +949,17 @@ img{max-width:100%}
       <h2>Podarite <em>lep dan</em></h2>
       <div class="xmas-tag"><svg viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="currentColor"/></svg><span>Idealno darilo za praznike</span></div>
       <p class="lead">Iščete darilo za rojstni dan, praznike ali kar tako? Darilni bon za obisk studia Nova je darilo, ki ga vsak z veseljem unovči. Pokličite nas in skupaj pripravimo bon po vaši želji.</p>
-      <div class="actions">
-        <a href="tel:+38631231626" class="btn light">Naroči darilni bon</a>
-        <a href="sms:+38631231626" class="btn ghost">Pošlji SMS</a>
-      </div>
+      <form class="vform" id="vform" autocomplete="off">
+        <label><span>Ime obdarovanca</span><input id="v-za" maxlength="24" placeholder="npr. Maja"></label>
+        <label><span>Vrednost ali storitev</span><input id="v-val" maxlength="26" list="v-opts" placeholder="npr. 50 € ali barvanje"></label>
+        <label class="full"><span>Od koga? <em>(neobvezno)</em></span><input id="v-od" maxlength="30" placeholder="npr. Ana in Marko"></label>
+        <datalist id="v-opts"><option value="30 €"><option value="50 €"><option value="70 €"><option value="Žensko striženje"><option value="Moško striženje"><option value="Barvanje"><option value="Prameni"><option value="Svečana pričeska"></datalist>
+        <div class="actions full">
+          <button type="submit" class="btn light">Naroči ta bon po SMS</button>
+          <a href="tel:+38631231626" class="btn ghost">Pokliči</a>
+        </div>
+        <p class="vnote full" id="vnote" hidden></p>
+      </form>
     </div>
     <div class="voucher reveal" aria-hidden="true">
       <svg class="vbg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H84C70 32 96 66 78 100H0Z" fill="#232221"/><path d="M89 0C76 34 101 66 84 100" fill="none" stroke="#232221" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
@@ -945,7 +969,8 @@ img{max-width:100%}
       </div>
       <div class="vr">
         <div class="vscript">Darilni<span>bon</span></div>
-        <div class="vline"><i></i><small>v vrednosti / za storitev</small></div>
+        <div class="vfor" id="vp-za"></div>
+        <div class="vline"><b class="vval" id="vp-val"></b><i></i><small>v vrednosti / za storitev</small><small class="vod" id="vp-od"></small></div>
       </div>
     </div>
   </div>
@@ -1208,6 +1233,17 @@ const d=e.clientX-last;if(Math.abs(d)>1){sc.classList.toggle('back',d<0);sc.clas
 const up=()=>{if(!sc.classList.contains('drag'))return;const l=parseFloat(sc.style.left)||0,w=W();
 sc.style.left='';sc.style.animationDelay=(-(l+60)/(w+60)*14).toFixed(2)+'s';sc.classList.remove('drag','still','back');clearTimeout(t)};
 sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up)});
+// bon po meri: obrazec izpolni bon in pripravi SMS
+(()=>{const fm=document.getElementById('vform');if(!fm)return;const $=id=>document.getElementById(id);
+const za=$('v-za'),val=$('v-val'),od=$('v-od'),pz=$('vp-za'),pv=$('vp-val'),po=$('vp-od'),note=$('vnote');
+const set=(el,t)=>{if(el.textContent===t)return;el.textContent=t;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+const upd=()=>{set(pz,za.value.trim());set(pv,val.value.trim());set(po,od.value.trim()?'Od: '+od.value.trim():'')};
+[za,val,od].forEach(i=>i.addEventListener('input',upd));
+fm.addEventListener('submit',e=>{e.preventDefault();let m='Pozdravljeni! Želim naročiti darilni bon';
+if(za.value.trim())m+=' – prejemnik: '+za.value.trim();if(val.value.trim())m+=' ('+val.value.trim()+')';m+='.';if(od.value.trim())m+=' Na bonu naj piše: od '+od.value.trim()+'.';m+=' Hvala!';
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent),mob=/Android|iPad|iPhone|iPod/i.test(navigator.userAgent);
+if(mob){location.href='sms:+38631231626'+(ios?'&':'?')+'body='+encodeURIComponent(m)}
+else{navigator.clipboard?.writeText(m).catch(()=>{});note.textContent='Besedilo sporočila je kopirano ✓ Pošljite ga kot SMS na 031 231 626 ali nas pokličite.';note.hidden=false}})})();
 (()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)));
 document.querySelectorAll('.marq,.logo-art,.cutline,.mapcard,.hero-art,.snow').forEach(el=>io.observe(el))})();
 
