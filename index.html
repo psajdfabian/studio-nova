@@ -21,9 +21,7 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://frizerskistudionova.si/">
 <meta property="og:locale" content="sl_SI">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -35,7 +33,7 @@
   "image":"https://frizerskistudionova.si/img/logo-frizerski.jpg",
   "logo":"https://frizerskistudionova.si/img/logo-frizerski.jpg",
   "url":"https://frizerskistudionova.si/",
-  "telephone":"+38631231626",
+  "email":"sandra.hruskar@gmail.com","telephone":"+38631231626",
   "address":{"@type":"PostalAddress","streetAddress":"Ormoška cesta 16","postalCode":"2250","addressLocality":"Ptuj","addressCountry":"SI"},
   "geo":{"@type":"GeoCoordinates","latitude":46.4176213,"longitude":15.8779966},
   "hasMap":"https://maps.app.goo.gl/6YKqeFaZ1UbcLPdT8",
@@ -287,6 +285,9 @@ footer .legal{width:100%;padding-top:24px;border-top:1px solid #222;display:flex
 @media (hover:hover){.gal button::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,250,240,.10) 42%,rgba(255,250,240,.32) 50%,rgba(255,250,240,.10) 58%,transparent 70%);transform:translateX(-130%);transition:transform 1.1s cubic-bezier(.3,.6,.3,1)}
 .gal button:hover::before{transform:translateX(130%)}}
 .gal button span{z-index:2}
+footer .imp{width:100%;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.76rem;color:rgba(245,242,237,.38);line-height:1.6}
+footer .imp a{border-bottom:1px solid rgba(245,242,237,.2)}
+footer .imp a:hover{border-color:var(--gold)}
 footer .made{color:rgba(201,178,138,.75);letter-spacing:.02em}
 footer .made b{font-weight:600;color:var(--gold)}
 @keyframes snip{to{transform:rotate(9deg)}}
@@ -477,6 +478,7 @@ html:hover{scrollbar-color:#C9B28A #100F0E}
 .review h3{font-family:var(--didone);font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem)}
 .review p{color:var(--ink-2);margin-top:6px;max-width:50ch}
 .revs{margin-bottom:22px;text-align:center}
+.revs .revs-src{max-width:none;margin:14px auto 0;text-align:center;font-size:.74rem;color:var(--ink-2);opacity:.75}
 .revs-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px;color:var(--ink-2);font-size:.9rem}
 .revs-head b{font-family:var(--didone);font-weight:400;font-size:1.6rem;color:var(--ink)}
 .revs-head .st{color:var(--gold);letter-spacing:2px}
@@ -1078,6 +1080,7 @@ img{max-width:100%}
       <div class="revs-head"><b id="revs-avg"></b><span class="st" id="revs-st"></span><span id="revs-cnt"></span></div>
       <div class="revs-stage" id="revs-stage" aria-live="polite"></div>
       <div class="revs-dots" id="revs-dots"></div>
+      <p class="revs-src">Mnenja so dobesedno prepisana z Googlovega profila salona, kamor jih oddajo stranke same.</p>
     </div>
     <div class="box">
       <div>
@@ -1128,6 +1131,12 @@ img{max-width:100%}
     <div class="legal">
       <span>© <span id="y">2026</span> Frizerski studio Nova, Sandra Pšajd s.p.</span>
       <span>Vse pravice pridržane. <span class="made">· Izdelal <b>Naibaf Web Studio</b></span></span>
+    </div>
+    <div class="imp">
+      <span>Sandra Pšajd s.p., sedež: Klepova ulica 14, 2250 Ptuj</span>
+      <span>Matična št.: 3850005000 · Davčna št.: 30505895 · Ni zavezanka za DDV</span>
+      <span>Vpis v Poslovni register Slovenije (AJPES)</span>
+      <span><a href="mailto:sandra.hruskar@gmail.com">sandra.hruskar@gmail.com</a> · <a href="zasebnost.html">Varstvo zasebnosti</a></span>
     </div>
   </div>
 </footer>
