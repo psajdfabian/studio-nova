@@ -1105,10 +1105,11 @@ say(await copy()?'Povezava je kopirana. V Instagramu jo prilepite v zgodbo (nale
 
 // OCENE Z GOOGLA – samo resnične ocene, prepisane z Google Zemljevidov
 // Povzetek, kot ga kaže Google (posodobi ob novih ocenah)
-const GOOGLE={povprecje:5.0, stevilo:2};
+const GOOGLE={povprecje:5.0, stevilo:3};
 const OCENE=[
   // {ime:"Ime P.", zvezdice:5, besedilo:"Besedilo ocene ...", lastnosti:""},
   {ime:"Samanta N.", zvezdice:5, besedilo:"", lastnosti:"Ambient: sodobno · Vzdrževanje: novo · Trajanje storitve: 0–30 min"},
+  {ime:"Lia K.", zvezdice:5, besedilo:"", lastnosti:"Trajanje storitve: 30–60 min"},
   {ime:"Fabian P.", zvezdice:5, besedilo:"", lastnosti:"Ambient: sproščujoče · Vzdrževanje: novo · Trajanje storitve: 0–30 min"},
 ];
 (()=>{if(!OCENE.length)return;const box=document.getElementById('revs'),stg=document.getElementById('revs-stage'),dots=document.getElementById('revs-dots');
