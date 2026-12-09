@@ -659,6 +659,19 @@ body.menu-open .mbar{display:none!important}
 .hi{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.45rem);color:var(--gold);margin:0 0 6px;min-height:1.2em}
 .season-note{display:flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--gold)}
 .season-note[hidden]{display:none}
+/* rojstni dan (23. 9.) */
+.season-note .cake{width:26px;height:26px;flex:none;overflow:visible}
+.season-note .cake .fl{transform-origin:13px 6px;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scale(.85,1) rotate(-4deg)}to{transform:scale(1.05,1.15) rotate(4deg)}}
+.balloons{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}
+.balloon{position:absolute;bottom:-160px;width:var(--w);pointer-events:auto;cursor:pointer;animation:rise var(--t) cubic-bezier(.35,.1,.6,1) var(--d) forwards}
+.balloon svg{width:100%;height:auto;display:block;overflow:visible;animation:sway 3.2s ease-in-out infinite alternate;transform-origin:50% 0}
+.balloon.pop{animation:none;pointer-events:none}
+.balloon.pop svg{animation:popb .22s ease-out forwards}
+@keyframes rise{to{transform:translate(var(--x),calc(-100vh - 260px))}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes popb{to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.balloons{display:none}.season-note .cake .fl{animation:none}}
 .season-note svg{width:14px;height:14px;flex:none}
 /* okence s številko (računalnik) */
 .callpop{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(5,5,5,.62);backdrop-filter:blur(4px);padding:20px}
@@ -1173,6 +1186,23 @@ const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hi
 const N=innerWidth<700?18:34;for(let i=0;i<N;i++){const f=document.createElement('i'),z=2+Math.random()*3.5;
 f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--o:${(.25+Math.random()*.5).toFixed(2)};--x:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;filter:blur(${z>4.5?1:0}px)`;s.appendChild(f)}
 g.prepend(s)})();
+// rojstni dan Sandre – 23. september (za preizkus: ?rojstnidan)
+(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+if(!((+p.month===9&&+p.day===23)||/[?&]rojstnidan/.test(location.search)))return;
+const note=document.getElementById('season-note');
+if(note){note.querySelector('svg').outerHTML='<svg class="cake" viewBox="0 0 26 26" aria-hidden="true"><path class="fl" d="M13 1.5c1.6 1.8 2 3 2 3.8a2 2 0 01-4 0c0-.8.4-2 2-3.8z" fill="#E9C77B"/><rect x="12.2" y="7" width="1.6" height="4" rx=".8" fill="#F2EDE6"/><rect x="5" y="11" width="16" height="5.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 13.6c1.3 1.2 2.7 1.2 4 0s2.7-1.2 4 0 2.7 1.2 4 0 2.7-1.2 4 0" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="3" y="16.5" width="20" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 24.5h23" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+note.querySelector('span').textContent='Danes Sandra praznuje rojstni dan – vse najboljše!';note.hidden=false}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const C=[['#C9B28A','#8f7a55'],['#E9DCBE','#b9a67f'],['#D8A9A0','#a87a71'],['#F2EDE6','#c4bcb1'],['#B89565','#7e6440']];
+const box=document.createElement('div');box.className='balloons';box.setAttribute('aria-hidden','true');
+const N=innerWidth<700?9:16;
+for(let i=0;i<N;i++){const [c,dk]=C[i%C.length],b=document.createElement('div'),w=(innerWidth<700?38:48)+Math.random()*26;
+b.className='balloon';b.style.cssText=`left:${(i/N*100+Math.random()*(100/N)).toFixed(1)}%;--w:${w.toFixed(0)}px;--t:${(9+Math.random()*6).toFixed(1)}s;--d:${(Math.random()*4).toFixed(1)}s;--x:${(Math.random()*120-60).toFixed(0)}px`;
+b.innerHTML=`<svg viewBox="0 0 60 150"><defs><radialGradient id="bg${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fffaf0"/><stop offset=".28" stop-color="${c}"/><stop offset="1" stop-color="${dk}"/></radialGradient></defs><path d="M30 2C14 2 3 15 3 31c0 19 15 33 25 38h4c10-5 25-19 25-38C57 15 46 2 30 2z" fill="url(#bg${i})"/><path d="M27 69l3 5 3-5z" fill="${dk}"/><path d="M30 74c-5 12 5 20 0 32s5 20 0 40" fill="none" stroke="rgba(201,178,138,.7)" stroke-width="1"/></svg>`;
+b.querySelector('svg').style.animationDelay=`-${(Math.random()*3).toFixed(1)}s`;
+b.addEventListener('pointerdown',()=>{b.style.transform=getComputedStyle(b).transform;b.classList.add('pop');setTimeout(()=>b.remove(),240)},{once:true});
+box.appendChild(b)}
+document.body.appendChild(box);setTimeout(()=>box.remove(),20000)})();
 // pozdrav glede na uro (slovenski čas)
 (()=>{const el=document.getElementById('hi');if(!el)return;const hr=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',hour:'numeric',hourCycle:'h23'}).format(new Date());
 el.textContent=hr>=5&&hr<10?'Dobro jutro':hr>=10&&hr<18?'Dober dan':'Lep večer'})();
