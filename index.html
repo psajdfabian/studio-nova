@@ -319,6 +319,35 @@ footer .made b{font-weight:600;color:var(--gold)}
 .strands{position:absolute;inset:0;pointer-events:none;opacity:.5}
 section{position:relative}
 .s .ic{transition:.35s}.s:hover .ic{background:var(--ink)}.s:hover .ic svg{stroke:var(--bg)}
+/* žive ikone storitev */
+.s .ic svg,.s .ic svg *{transform-box:view-box}
+.ic-sc .b1,.ic-sc .b2{transform-origin:12px 12px}
+.ic-raz svg{transform-origin:12px 12px}
+.ic-drop svg{transform-origin:12px 21px}.ic-drop path{transition:fill .4s}
+.ic-str svg{transform-origin:12px 21px}
+.ic-kid svg{transform-origin:12px 21px}
+.ic-star svg{transform-origin:12px 12.5px}.ic-star path{transition:fill .4s}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.s:hover .ic-sc .b1{animation:icb1 .32s ease-in-out infinite alternate}
+.s:hover .ic-sc .b2{animation:icb2 .32s ease-in-out infinite alternate}
+@keyframes icb1{to{transform:rotate(14deg)}}@keyframes icb2{to{transform:rotate(-14deg)}}
+.s:hover .ic-raz svg{animation:icraz .7s ease-in-out infinite}
+@keyframes icraz{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-2px,2px) rotate(-6deg)}}
+.s:hover .ic-drop svg{animation:icdrop 1s cubic-bezier(.3,.6,.4,1) infinite}
+.s:hover .ic-drop path{fill:var(--gold)}
+@keyframes icdrop{0%{transform:translateY(-3px) scale(.92,1.06)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:scale(.97,1.03)}100%{transform:translateY(-3px) scale(.92,1.06)}}
+.s:hover .ic-str svg{animation:icstr 1.1s ease-in-out infinite alternate}
+@keyframes icstr{from{transform:skewX(-8deg)}to{transform:skewX(8deg)}}
+.s:hover .ic-kid svg{animation:ickid .9s ease-in-out infinite}
+@keyframes ickid{0%,100%{transform:rotate(0)}30%{transform:rotate(-9deg)}70%{transform:rotate(9deg)}}
+.s:hover .ic-star svg{animation:icstar 1.6s cubic-bezier(.5,0,.3,1) infinite}
+.s:hover .ic-star path{fill:var(--gold)}
+@keyframes icstar{0%{transform:rotate(0) scale(1)}40%{transform:rotate(72deg) scale(1.15)}60%,100%{transform:rotate(72deg) scale(1)}}
+}
+/* zlata označba besedila in drsnik */
+::selection{background:rgba(201,178,138,.88);color:#100F0E}
+html{scrollbar-color:#6f6352 #100F0E;scrollbar-width:thin}
+html:hover{scrollbar-color:#C9B28A #100F0E}
 @media (max-width:900px){
   .float{display:none}
   .tip-grid{grid-template-columns:1fr 1fr}
@@ -740,12 +769,12 @@ img{max-width:100%}
       <p class="lead">Od vsakodnevnega striženja do pričeske za poseben dan. Za posvet in termin nas pokličite – skupaj izberemo, kar je najboljše za vaše lase.</p>
     </div>
     <div class="svc reveal">
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></div><h3>Žensko striženje</h3><p>Striženje in oblikovanje, prilagojeno vašemu obrazu, strukturi las in vsakdanu.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/><path d="M11 7l6 6"/></svg></div><h3>Moško striženje</h3><p>Klasične in sodobne moške frizure, urejene in natančne do zadnjega milimetra.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg></div><h3>Barvanje</h3><p>Enobarvno barvanje, osvežitev odtenka ali prekrivanje sivih las.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 21c2-6 2-12 0-18M10 21c2-6 2-12 0-18M15 21c2-6 2-12 0-18M20 21c2-6 2-12 0-18"/></svg></div><h3>Prameni</h3><p>Prameni in prelivi za več svetlobe, globine in naraven sijaj.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M6 21c0-4 2.7-7 6-7s6 3 6 7M9 5.2c1-1.6 4.5-2 6 0"/></svg></div><h3>Otroško striženje</h3><p>Striženje za najmlajše – potrpežljivo, prijazno in brez solz, da obisk frizerja postane prijetna izkušnja.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9L17 19l-5-3-5 3 1.3-5.8L4 9.3l5.6-.7z"/></svg></div><h3>Svečane pričeske</h3><p>Pričeske za poroke, maturantske plese, obhajila in druge posebne priložnosti.</p></article>
+      <article class="s"><div class="ic ic-sc"><svg viewBox="0 0 24 24"><g class="b1"><circle cx="6" cy="6" r="3"/><path d="M8.1 8.1L12 12M14.5 14.5L20 20"/></g><g class="b2"><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9"/></g></svg></div><h3>Žensko striženje</h3><p>Striženje in oblikovanje, prilagojeno vašemu obrazu, strukturi las in vsakdanu.</p></article>
+      <article class="s"><div class="ic ic-raz"><svg viewBox="0 0 24 24"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/><path d="M11 7l6 6"/></svg></div><h3>Moško striženje</h3><p>Klasične in sodobne moške frizure, urejene in natančne do zadnjega milimetra.</p></article>
+      <article class="s"><div class="ic ic-drop"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/></svg></div><h3>Barvanje</h3><p>Enobarvno barvanje, osvežitev odtenka ali prekrivanje sivih las.</p></article>
+      <article class="s"><div class="ic ic-str"><svg viewBox="0 0 24 24"><path d="M5 21c2-6 2-12 0-18M10 21c2-6 2-12 0-18M15 21c2-6 2-12 0-18M20 21c2-6 2-12 0-18"/></svg></div><h3>Prameni</h3><p>Prameni in prelivi za več svetlobe, globine in naraven sijaj.</p></article>
+      <article class="s"><div class="ic ic-kid"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M6 21c0-4 2.7-7 6-7s6 3 6 7M9 5.2c1-1.6 4.5-2 6 0"/></svg></div><h3>Otroško striženje</h3><p>Striženje za najmlajše – potrpežljivo, prijazno in brez solz, da obisk frizerja postane prijetna izkušnja.</p></article>
+      <article class="s"><div class="ic ic-star"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9L17 19l-5-3-5 3 1.3-5.8L4 9.3l5.6-.7z"/></svg></div><h3>Svečane pričeske</h3><p>Pričeske za poroke, maturantske plese, obhajila in druge posebne priložnosti.</p></article>
     </div>
     <p class="note reveal">Cene in trajanje storitev vam z veseljem povemo po telefonu.</p>
   </div>
