@@ -610,7 +610,38 @@ body.menu-open .mbar{display:none!important}
 .gift .wrap{position:relative;z-index:1}
 .xmas-tag{display:none;align-items:center;gap:14px;margin:-4px 0 22px;font:italic 500 clamp(1.6rem,2.6vw,2.15rem)/1.15 'Cormorant Garamond',serif;color:var(--gold)}
 .xmas-tag svg{width:20px;height:20px;flex:none}
-.gift.xmas .xmas-tag{display:flex}
+.gift.season .xmas-tag{display:flex}
+/* pozdrav glede na uro + sezonski napis v uvodu */
+.hi{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.45rem);color:var(--gold);margin:0 0 6px;min-height:1.2em}
+.season-note{display:flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.6vw,1.3rem);color:var(--gold)}
+.season-note[hidden]{display:none}
+.season-note svg{width:14px;height:14px;flex:none}
+/* okence s številko (računalnik) */
+.callpop{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(5,5,5,.62);backdrop-filter:blur(4px);padding:20px}
+.callpop.on{display:grid;animation:cpin .25s ease-out}
+@keyframes cpin{from{opacity:0}}
+.callpop .card{position:relative;background:#141211;border:1px solid rgba(201,178,138,.35);border-radius:20px;padding:36px 44px 30px;text-align:center;color:var(--cream);box-shadow:0 40px 90px rgba(0,0,0,.65);max-width:420px}
+.callpop small{display:block;font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold)}
+.callpop .num{display:block;font-family:var(--didone);font-size:2.6rem;margin:12px 0 8px;letter-spacing:.03em}
+.callpop p{font-size:.88rem;color:rgba(245,242,237,.62);margin:0 0 20px;line-height:1.5}
+.callpop .cp{border:1px solid rgba(245,242,237,.3);background:none;color:var(--cream);border-radius:999px;padding:11px 22px;font:500 .88rem var(--sans,inherit)}
+.callpop .cp:hover{border-color:var(--cream)}
+.callpop .cp.ok{border-color:var(--gold);color:var(--gold)}
+.callpop .x{position:absolute;top:10px;right:16px;background:none;border:0;color:rgba(245,242,237,.5);font-size:1.7rem;line-height:1}
+.callpop .x:hover{color:var(--cream)}
+/* logotip: škarje izrežejo NOVA */
+.mark{user-select:none}
+.logo-art .mark b .l{display:inline-block;margin:0;font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
+.logo-art.cutin .mark b .l{clip-path:inset(-10% 100% -10% 0);animation:lcut .32s ease-out forwards}
+@keyframes lcut{to{clip-path:inset(-10% -10% -10% 0)}}
+.logo-art.cutin .mark b .l,.logo-art.cutin .cutsc,.logo-art.cutin .cutsc *{animation-play-state:running!important}
+.logo-art .cutsc{position:absolute;left:0;top:0;width:46px;height:46px;color:var(--cream);opacity:0;pointer-events:none;z-index:2}
+.logo-art .cutsc .tool{width:100%;height:100%;stroke-width:1.6}
+.logo-art .cutsc .bl1{transform-origin:32px 32px;animation:snip .18s ease-in-out infinite alternate}
+.logo-art .cutsc .bl2{transform-origin:32px 32px;animation:snip2 .18s ease-in-out infinite alternate}
+.logo-art.cutin .cutsc{animation:scgo 1.5s .4s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes scgo{0%{opacity:0;transform:translate(var(--x0),var(--y))}12%{opacity:1}88%{opacity:1}100%{opacity:0;transform:translate(var(--x1),var(--y))}}
+.hairrain{position:fixed;top:-30px;width:16px;height:22px;pointer-events:none;z-index:130}
 .snow{position:absolute;inset:0;pointer-events:none;z-index:0}
 .snow i{position:absolute;top:-12px;border-radius:50%;background:#F2EDE6;opacity:.0;animation:snow linear infinite}
 @keyframes snow{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:var(--o)}90%{opacity:var(--o)}100%{transform:translate3d(var(--x),105vh,0);opacity:0}}
@@ -674,6 +705,7 @@ img{max-width:100%}
   <div class="wrap">
     <div>
       <div class="status" id="status"><b></b><span>Preverjam delovni čas …</span></div>
+      <div class="hi" id="hi"></div>
       <div class="eyebrow">Frizerski salon · Ptuj</div>
       <h1>Vaši lasje, <em>nova</em> zgodba.</h1>
       <p class="lead">Frizerski studio Nova na Ormoški cesti 16 na Ptuju – prostor, kjer si vzamemo čas za vas in vaše lase. Pokličite ali pošljite SMS in se dogovorimo za termin.</p>
@@ -681,6 +713,7 @@ img{max-width:100%}
         <a href="tel:+38631231626" class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>031 231 626</a>
         <a href="sms:+38631231626" class="btn line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg>Pošlji SMS</a>
       </div>
+      <p class="season-note" id="season-note" hidden><svg viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="currentColor"/></svg><span></span></p>
     </div>
     <div class="hero-art reveal" aria-hidden="true">
       <div class="logo-art">
@@ -868,7 +901,7 @@ img{max-width:100%}
     <div class="reveal">
       <div class="eyebrow">Darilni boni</div>
       <h2>Podarite <em>lep dan</em></h2>
-      <div class="xmas-tag"><svg viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="currentColor"/></svg>Idealno darilo za praznike</div>
+      <div class="xmas-tag"><svg viewBox="0 0 14 14"><path d="M7 0 8.4 5.6 14 7 8.4 8.4 7 14 5.6 8.4 0 7 5.6 5.6Z" fill="currentColor"/></svg><span>Idealno darilo za praznike</span></div>
       <p class="lead">Iščete darilo za rojstni dan, praznike ali kar tako? Darilni bon za obisk studia Nova je darilo, ki ga vsak z veseljem unovči. Pokličite nas in skupaj pripravimo bon po vaši želji.</p>
       <div class="actions">
         <a href="tel:+38631231626" class="btn light">Naroči darilni bon</a>
@@ -1054,6 +1087,8 @@ img{max-width:100%}
   <a href="https://maps.app.goo.gl/6YKqeFaZ1UbcLPdT8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pot</a>
 </div>
 
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="callpop" id="callpop" role="dialog" aria-modal="true" aria-labelledby="cp-t"><div class="card"><button class="x" aria-label="Zapri">×</button><small id="cp-t">Pokličite nas</small><span class="num">031 231 626</span><p id="cp-p">Pokličite ali pošljite SMS s telefona.<br>Delamo po naročilu.</p><button class="cp" type="button">Kopiraj številko</button></div></div>
 <script>
 // pikčast krog kot na vizitki
 document.querySelectorAll('svg[data-dots]').forEach(svg=>{
@@ -1078,13 +1113,47 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 // animacije izven zaslona na pavzo
-// praznični bon: od 1. decembra do 6. januarja
-(()=>{const n=new Date(),mo=n.getMonth(),d=n.getDate();if(!(mo===11||(mo===0&&d<=6)))return;
-const g=document.getElementById('boni');if(!g)return;g.classList.add('xmas');
+// sezonski napisi (samodejno skozi leto)
+(()=>{const n=new Date(),mo=n.getMonth()+1,d=n.getDate();let gift=null,note=null,snow=false;
+if(mo===12||(mo===1&&d<=6)){gift='Idealno darilo za praznike';snow=true}
+else if(mo===2&&d<=14)gift='Darilni bon za valentinovo';
+else if(mo===3&&d<=25)gift='Popolno darilo za materinski dan';
+if(mo===4||mo===5)note='Termini za maturantske plese se hitro zapolnijo – naročite se pravočasno.';
+else if(mo>=6&&mo<=8)note='Poročne pričeske – rezervirajte termin pravočasno.';
+if(note){const p=document.getElementById('season-note');if(p){p.querySelector('span').textContent=note;p.hidden=false}}
+const g=document.getElementById('boni');if(!g||!gift)return;g.classList.add('season');g.querySelector('.xmas-tag span').textContent=gift;
+if(!snow)return;g.classList.add('xmas');
 const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');
 const N=innerWidth<700?18:34;for(let i=0;i<N;i++){const f=document.createElement('i'),z=2+Math.random()*3.5;
 f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--o:${(.25+Math.random()*.5).toFixed(2)};--x:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s;filter:blur(${z>4.5?1:0}px)`;s.appendChild(f)}
 g.prepend(s)})();
+// pozdrav glede na uro (slovenski čas)
+(()=>{const el=document.getElementById('hi');if(!el)return;const hr=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Ljubljana',hour:'numeric',hourCycle:'h23'}).format(new Date());
+el.textContent=hr>=5&&hr<10?'Dobro jutro':hr>=10&&hr<18?'Dober dan':'Lep večer'})();
+// računalnik: klik na številko odpre okence (računalnik ne more klicati)
+(()=>{const desk=matchMedia('(hover:hover) and (pointer:fine)').matches&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);if(!desk)return;
+const pop=document.getElementById('callpop'),t=document.getElementById('cp-t'),cp=pop.querySelector('.cp');let back=null;
+const copy=()=>{navigator.clipboard?.writeText('031 231 626').then(()=>{cp.textContent='Številka je kopirana ✓';cp.classList.add('ok')}).catch(()=>{})};
+const close=()=>{pop.classList.remove('on');back&&back.focus()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="sms:"]');if(!a)return;e.preventDefault();back=a;
+t.textContent=a.href.startsWith('sms:')?'Pošljite nam SMS':'Pokličite nas';cp.textContent='Kopiraj številko';cp.classList.remove('ok');pop.classList.add('on');copy();cp.focus()});
+cp.addEventListener('click',copy);pop.querySelector('.x').addEventListener('click',close);
+pop.addEventListener('click',e=>{if(e.target===pop)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()})})();
+// presenečenje: dvoklik na logotip NOVA – dež zlatih pramenov
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const C=['#C9B28A','#E3D3B0','#A88A5E','#F2EDE6'],ns='http://www.w3.org/2000/svg';
+document.querySelectorAll('.mark').forEach(m=>m.addEventListener('dblclick',e=>{e.preventDefault();getSelection()?.removeAllRanges();
+for(let i=0;i<46;i++){const s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path'),b=(Math.random()*8-4).toFixed(1),sc=.8+Math.random()*.9;
+s.setAttribute('class','hairrain');s.setAttribute('viewBox','0 0 16 22');p.setAttribute('d',`M8 1 C${8+ +b} 7 ${8- +b} 14 8 21`);p.setAttribute('fill','none');p.setAttribute('stroke',C[i%4]);p.setAttribute('stroke-width','1.2');p.setAttribute('stroke-linecap','round');
+s.appendChild(p);s.style.left=(Math.random()*100)+'vw';document.body.appendChild(s);const r0=Math.random()*360,sw=Math.random()*80-40;
+s.animate([{transform:`translate(0,0) rotate(${r0}deg) scale(${sc})`,opacity:0},{opacity:1,offset:.1},{transform:`translate(${sw}px,55vh) rotate(${r0+180}deg) scale(${sc})`,offset:.55},{transform:`translate(${-sw/2}px,108vh) rotate(${r0+300}deg) scale(${sc})`,opacity:.9}],{duration:2600+Math.random()*1800,delay:Math.random()*900,easing:'linear',fill:'both'}).onfinish=()=>s.remove()}}))})();
+// logotip: ob prvem obisku škarje izrežejo NOVA
+(()=>{const art=document.querySelector('.hero .logo-art'),b=art&&art.querySelector('.mark b');if(!b)return;
+const txt=b.textContent;b.setAttribute('aria-label',txt);b.innerHTML=[...txt].map(c=>'<span class="l" aria-hidden="true">'+c+'</span>').join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{if(sessionStorage.getItem('nova-cut'))return;sessionStorage.setItem('nova-cut','1')}catch(e){}
+const sc=document.createElement('div');sc.className='cutsc';sc.innerHTML='<svg class="tool"><use href="#i-scissors"/></svg>';art.appendChild(sc);
+const go=()=>{const ar=art.getBoundingClientRect(),br=b.getBoundingClientRect();sc.style.setProperty('--x0',(br.left-ar.left-50)+'px');sc.style.setProperty('--x1',(br.right-ar.left+4)+'px');sc.style.setProperty('--y',(br.top-ar.top+br.height*.5-23)+'px');
+const L=b.querySelectorAll('.l'),w=br.width+54;L.forEach(l=>{const lr=l.getBoundingClientRect(),fr=(lr.left-br.left+50+lr.width*.3)/w;l.style.animationDelay=(.4+1.5*fr).toFixed(2)+'s'});art.classList.add('cutin');setTimeout(()=>{art.classList.remove('cutin');sc.remove()},3200)};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(go))})();
 // šnip: ob kliku se škarje zaprejo in pade nekaj pramenov las
 (()=>{if(!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const r=document.documentElement,C=['#C9B28A','#E3D3B0','#A88A5E','#F2EDE6'];let t;
@@ -1254,6 +1323,5 @@ bf.addEventListener('submit',e=>{e.preventDefault();
 
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
-<div class="prog" id="prog" aria-hidden="true"></div>
 </body>
 </html>
