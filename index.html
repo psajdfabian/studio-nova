@@ -333,6 +333,9 @@ footer .made b{font-weight:600;color:var(--gold)}
 
 .strands{position:absolute;inset:0;pointer-events:none;opacity:.5}
 section{position:relative}
+/* izriši dele strani šele, ko se jim približamo (hitrejši zagon na telefonih) */
+body>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
+html.cv-all body>section{content-visibility:visible}
 .s .ic{transition:.35s}.s:hover .ic{background:var(--ink)}.s:hover .ic svg{stroke:var(--bg)}
 /* žive ikone storitev */
 .s .ic svg,.s .ic svg *{transform-box:view-box}
@@ -486,9 +489,9 @@ html:hover{scrollbar-color:#C9B28A #100F0E}
 .rev q{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.45;color:var(--ink);quotes:"»" "«"}
 .rev .attrs{font-size:.95rem;color:var(--ink-2);margin:0}
 .rev cite{margin-top:12px;font-style:normal;font-size:.85rem;color:var(--mute);letter-spacing:.05em}
-.revs-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.revs-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer;transition:background .3s,width .3s}
-.revs-dots button.on{background:var(--gold);width:22px;border-radius:4px}
+.revs-dots{display:flex;justify-content:center;gap:0;margin-top:6px}
+.revs-dots button{box-sizing:content-box;width:8px;height:8px;border-radius:12px;border:0;padding:8px;background:var(--line);background-clip:content-box;cursor:pointer;transition:background .3s,width .3s}
+.revs-dots button.on{background:var(--gold);background-clip:content-box;width:22px}
 
 /* mobilni meni */
 .burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;position:relative;z-index:60}
@@ -1166,7 +1169,9 @@ document.querySelectorAll('svg[data-dots]').forEach(svg=>{
 });
 
 const header=document.querySelector('header');
-const sc=()=>header.classList.toggle('solid',scrollY>40);sc();addEventListener('scroll',sc,{passive:true});
+const sc=()=>header.classList.toggle('solid',scrollY>40);requestAnimationFrame(sc);addEventListener('scroll',sc,{passive:true});
+// sidra: pred skokom izriši vse dele strani, da pristane točno
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)document.documentElement.classList.add('cv-all')},true);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
